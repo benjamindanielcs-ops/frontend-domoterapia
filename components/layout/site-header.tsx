@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import {
@@ -6,6 +7,7 @@ import {
   ROUTES,
   SITE_NAME,
 } from "@/lib/site";
+import logo from "@/public/images/logo.svg";
 import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
@@ -14,8 +16,9 @@ export function SiteHeader() {
       <div className="container-page flex h-19 items-center justify-between gap-6">
         <Link
           href={ROUTES.home}
-          className="font-display text-[1.75rem] leading-none font-semibold tracking-tight"
+          className="flex items-center gap-3 font-display text-[1.75rem] leading-none font-semibold tracking-tight"
         >
+          <Image src={logo} alt="" width={44} height={44} loading="eager" />
           {SITE_NAME}
         </Link>
 
