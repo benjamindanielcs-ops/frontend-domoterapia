@@ -23,7 +23,7 @@ export const PROMOTIONS_LINK: SiteLink = {
   label: "Promociones de verano",
   href: ROUTES.promotions,
 };
-
+//
 /**
  * Datos de contacto públicos: completar aquí. Lo que quede vacío no se muestra.
  * El botón flotante de WhatsApp aparece al agregar `whatsapp`.
