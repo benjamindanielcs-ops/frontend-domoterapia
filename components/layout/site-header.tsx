@@ -1,0 +1,41 @@
+import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button-link";
+import { MAIN_NAVIGATION, ROUTES, SITE_NAME } from "@/lib/site";
+import { MobileMenu } from "./mobile-menu";
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 bg-background">
+      <div className="container-page flex h-19 items-center justify-between gap-6">
+        <Link
+          href={ROUTES.home}
+          className="font-display text-[1.75rem] leading-none font-semibold tracking-tight"
+        >
+          {SITE_NAME}
+        </Link>
+
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex gap-9">
+            {MAIN_NAVIGATION.map(({ label, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="py-2 underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-300 hover:decoration-primary"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-6">
+          <div className="hidden sm:block">
+            <ButtonLink href={ROUTES.booking}>Agendar Servicio</ButtonLink>
+          </div>
+          <MobileMenu />
+        </div>
+      </div>
+    </header>
+  );
+}
