@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
-import { MAIN_NAVIGATION, ROUTES } from "@/lib/site";
+import { MAIN_NAVIGATION, PROMOTIONS_LINK, ROUTES } from "@/lib/site";
 
 const PANEL_ID = "menu-movil";
 
@@ -30,7 +30,7 @@ export function MobileMenu() {
   }, [isOpen]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -63,6 +63,15 @@ export function MobileMenu() {
                 </Link>
               </li>
             ))}
+            <li className="mt-6">
+              <Link
+                href={PROMOTIONS_LINK.href}
+                onClick={close}
+                className="block rounded-brand bg-secondary px-5 py-5 font-display text-3xl font-medium"
+              >
+                {PROMOTIONS_LINK.label}
+              </Link>
+            </li>
           </ul>
           <ButtonLink
             href={ROUTES.booking}

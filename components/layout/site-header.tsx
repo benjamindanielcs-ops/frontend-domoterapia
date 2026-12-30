@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
-import { MAIN_NAVIGATION, ROUTES, SITE_NAME } from "@/lib/site";
+import {
+  MAIN_NAVIGATION,
+  PROMOTIONS_LINK,
+  ROUTES,
+  SITE_NAME,
+} from "@/lib/site";
 import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
@@ -14,8 +19,8 @@ export function SiteHeader() {
           {SITE_NAME}
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex gap-9">
+        <nav aria-label="Principal" className="hidden xl:block">
+          <ul className="flex items-center gap-8">
             {MAIN_NAVIGATION.map(({ label, href }) => (
               <li key={href}>
                 <Link
@@ -26,6 +31,14 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={PROMOTIONS_LINK.href}
+                className="block rounded-brand bg-secondary px-4 py-2.5 font-medium transition-colors duration-300 hover:bg-primary"
+              >
+                {PROMOTIONS_LINK.label}
+              </Link>
+            </li>
           </ul>
         </nav>
 

@@ -1,3 +1,4 @@
+import { BookingCta } from "@/features/landing/components/booking-cta";
 import { Discover } from "@/features/landing/components/discover";
 import { Hero } from "@/features/landing/components/hero";
 import { ServicesOverview } from "@/features/landing/components/services-overview";
@@ -14,6 +15,7 @@ export default function Home() {
       <Space />
       <Therapists />
       <Testimonials />
+      <BookingCta />
     </>
   );
 }

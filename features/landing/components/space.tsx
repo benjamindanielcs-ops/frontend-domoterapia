@@ -1,91 +1,88 @@
-import Image, { type StaticImageData } from "next/image";
-import domeInterior from "@/public/images/domo_dentro_camas2.jpeg";
-import domeTables from "@/public/images/domo_dentro_camas.jpeg";
+import quartzBed from "@/public/images/cama_cuarzo.jpeg";
+import restArea from "@/public/images/cama_cuarzo2.jpeg";
+import domeInterior from "@/public/images/domo-dentro-hd1.png";
+import domeTables from "@/public/images/domo-dentro-hd2.png";
 import domeExterior from "@/public/images/domo_fuera.jpeg";
+import { FacetedPhoto } from "./faceted-photo";
+
+const PLACE_TITLE =
+  "font-display text-3xl leading-tight font-medium lg:text-[2.75rem]";
 
 export function Space() {
   return (
     <section
       id="espacio"
       aria-labelledby="espacio-titulo"
-      className="container-page py-24 lg:py-36"
+      className="overflow-x-clip py-24 lg:py-36"
     >
-      <div className="grid gap-x-8 gap-y-6 lg:grid-cols-12 lg:items-end">
-        <h2 id="espacio-titulo" className="section-title lg:col-span-6">
+      <div className="container-page">
+        <h2 id="espacio-titulo" className="section-title">
           Conoce nuestro espacio
         </h2>
-        <p className="max-w-[48ch] text-lg leading-relaxed text-accent lg:col-span-5 lg:col-start-8">
-          Por dentro, la estructura del domo queda a la vista: triángulos de
-          madera que se cierran sobre las camillas y ventanas que dejan entrar
-          el jardín.
-        </p>
-      </div>
 
-      <div className="mt-12 grid gap-x-8 gap-y-10 lg:mt-16 lg:grid-cols-12 lg:gap-y-14">
-        <Photo
-          src={domeInterior}
-          alt="Interior del domo con paneles triangulares de madera, una camilla de masajes, un gong y un mandala pintado en el muro"
-          caption="La sala, con el gong y la ventana triangular al fondo."
-          sizes="(min-width: 1300px) 1248px, 95vw"
-          className="lg:col-span-12"
-          frameClassName="aspect-4/3 sm:aspect-video"
-        />
-        <Photo
-          src={domeTables}
-          alt="Dos camillas preparadas con mantas y toallas frente a mandalas de colores"
-          caption="Las camillas, listas junto a los mandalas pintados en el muro."
-          sizes="(min-width: 1024px) 60vw, 135vw"
-          className="lg:col-span-7"
-          frameClassName="aspect-4/3 lg:aspect-auto lg:h-[26rem]"
-        />
-        <Photo
-          src={domeExterior}
-          alt="El domo entre pinos y arbustos, con rocas y flores rojas en primer plano"
-          caption="El domo desde el jardín."
-          sizes="(min-width: 1024px) 72vw, 135vw"
-          className="lg:col-span-5"
-          frameClassName="aspect-4/3 lg:aspect-auto lg:h-[26rem]"
-          imageClassName="object-[45%_50%]"
-        />
+        <div className="mt-14 grid gap-y-10 lg:mt-20 lg:grid-cols-12">
+          <FacetedPhoto
+            src={domeInterior}
+            alt="Interior del domo con paneles triangulares de madera, una camilla de masajes, un gong y un mandala pintado en el muro"
+            frame="wide"
+            sizes="(min-width: 1024px) 66vw, 120vw"
+            className="mr-4 aspect-4/3 lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:mr-0 lg:aspect-16/10"
+          />
+          <FacetedPhoto
+            src={domeTables}
+            alt="Dos camillas preparadas con mantas y toallas frente a mandalas de colores"
+            frame="tilted"
+            sizes="(min-width: 1024px) 60vw, 120vw"
+            className="ml-14 aspect-4/3 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:-mb-28 lg:ml-0 lg:self-end"
+          />
+          <h3
+            className={`${PLACE_TITLE} ml-14 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:mt-2 lg:ml-12`}
+          >
+            Domo interior
+          </h3>
+        </div>
+
+        <div className="mt-24 grid gap-y-20 lg:mt-52 lg:grid-cols-12 lg:gap-x-20">
+          <div className="mr-10 lg:col-span-5 lg:-mt-20 lg:mr-0">
+            <FacetedPhoto
+              src={domeExterior}
+              alt="El domo entre pinos y arbustos, con rocas y flores rojas en primer plano"
+              frame="tall"
+              sizes="(min-width: 1024px) 85vw, 230vw"
+              className="aspect-4/5"
+              imageClassName="object-[47%_50%]"
+            />
+            <h3 className={`${PLACE_TITLE} mt-8 lg:mt-12`}>Domo por fuera</h3>
+          </div>
+
+          <div className="flex flex-col gap-20 lg:col-span-7">
+            <div className="ml-4 lg:ml-0">
+              <FacetedPhoto
+                src={quartzBed}
+                alt="Cama de cuarzo al aire libre: una tarima de madera cubierta de piedras blancas, con banderines de colores al fondo"
+                frame="tilted"
+                sizes="(min-width: 1024px) 55vw, 120vw"
+                className="aspect-4/3 lg:aspect-16/10"
+              />
+              <h3 className={`${PLACE_TITLE} mt-8 text-right lg:mt-12`}>
+                Cama de cuarzo
+              </h3>
+            </div>
+            <div className="mr-8 lg:mt-16 lg:mr-72 lg:-ml-60">
+              <FacetedPhoto
+                src={restArea}
+                alt="Dos sillas de descanso y una mesa con agua y té en el jardín, frente a la cama de cuarzo"
+                frame="wide"
+                sizes="(min-width: 1024px) 50vw, 120vw"
+                className="aspect-4/3"
+              />
+              <h3 className={`${PLACE_TITLE} mt-8 lg:mt-12 lg:ml-16`}>
+                Zona de descanso
+              </h3>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-  );
-}
-
-interface PhotoProps {
-  src: StaticImageData;
-  alt: string;
-  caption: string;
-  sizes: string;
-  className: string;
-  frameClassName: string;
-  imageClassName?: string;
-}
-
-function Photo({
-  src,
-  alt,
-  caption,
-  sizes,
-  className,
-  frameClassName,
-  imageClassName = "",
-}: PhotoProps) {
-  return (
-    <figure className={className}>
-      <div
-        className={`relative overflow-hidden rounded-brand ${frameClassName}`}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          placeholder="blur"
-          sizes={sizes}
-          className={`photo-drift object-cover ${imageClassName}`}
-        />
-      </div>
-      <figcaption className="mt-3 text-accent">{caption}</figcaption>
-    </figure>
   );
 }

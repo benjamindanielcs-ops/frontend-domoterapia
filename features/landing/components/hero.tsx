@@ -21,7 +21,7 @@ const FACETS = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="container-page flex flex-col justify-center pt-8 pb-10 lg:min-h-[min(100svh-4.75rem,54rem)] lg:py-16">
+      <div className="container-page flex flex-col justify-center pt-8 pb-10 lg:min-h-[min(100svh-7.5rem,54rem)] lg:py-16">
         <div className="relative z-10 lg:w-[46%]">
           <h1 className="font-display text-[clamp(2.875rem,1.6rem+4.6vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.025em]">
             Masajes y reiki en un domo
